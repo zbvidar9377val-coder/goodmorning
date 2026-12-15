@@ -1,0 +1,419 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby Boo 🌻</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff9e6, #ffe7a3, #fff4d2);
+    font-family: Georgia, serif;
+    color: #80551f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 30px 15px;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 700px;
+    position: relative;
+    z-index: 2;
+}
+
+.subtitle {
+    color: #b18a48;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 48px);
+    color: #a86c19;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #987443;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* SUNFLOWER BOUQUET */
+
+.bouquet {
+    height: 310px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto;
+}
+
+.flower {
+    position: absolute;
+    font-size: 95px;
+    animation: sway 3s ease-in-out infinite;
+    filter: drop-shadow(2px 5px 5px #a77b3740);
+}
+
+.flower:nth-child(1) {
+    transform: translate(-105px, -30px) rotate(-15deg);
+}
+
+.flower:nth-child(2) {
+    transform: translate(0, -85px);
+    font-size: 110px;
+    animation-delay: .5s;
+}
+
+.flower:nth-child(3) {
+    transform: translate(105px, -30px) rotate(15deg);
+    animation-delay: 1s;
+}
+
+.flower:nth-child(4) {
+    transform: translate(-65px, 75px);
+    font-size: 85px;
+    animation-delay: .7s;
+}
+
+.flower:nth-child(5) {
+    transform: translate(65px, 75px);
+    font-size: 85px;
+    animation-delay: .3s;
+}
+
+@keyframes sway {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
+}
+
+.wrap {
+    position: absolute;
+    bottom: -5px;
+    font-size: 100px;
+}
+
+/* ENVELOPE */
+
+.instruction {
+    margin: 10px 0 18px;
+    font-size: 15px;
+    color: #9d7946;
+}
+
+.envelope {
+    width: 220px;
+    height: 145px;
+    background: #d99a43;
+    margin: auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px #9b6c3140;
+    transition: .3s;
+}
+
+.envelope:hover {
+    transform: translateY(-7px);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-top: 85px solid #f4c36b;
+    transform-origin: top;
+    transition: transform .5s;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "💛";
+    position: absolute;
+    top: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    z-index: 4;
+}
+
+.envelope-label {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* LETTER */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #382b1d99;
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.overlay.show {
+    display: flex;
+    animation: fade .4s;
+}
+
+.letter {
+    background: #fffaf0;
+    border: 2px solid #f0d59d;
+    border-radius: 10px;
+    max-width: 460px;
+    width: 100%;
+    padding: 38px 28px;
+    box-shadow: 0 15px 50px #0003;
+    animation: appear .5s;
+}
+
+.letter h2 {
+    color: #b47a20;
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+.letter p {
+    text-align: left;
+    line-height: 1.9;
+    font-size: 17px;
+    color: #70522d;
+}
+
+.signature {
+    margin-top: 22px;
+    text-align: right !important;
+    color: #bd862d !important;
+    font-style: italic;
+}
+
+.close-btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    border: none;
+    background: #d9a344;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.close-btn:hover {
+    background: #ad741d;
+}
+
+@keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* FALLING PETALS */
+
+.petal {
+    position: fixed;
+    top: -30px;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #a17c42;
+}
+
+@media(max-width: 480px) {
+    .bouquet {
+        transform: scale(.85);
+        margin-top: -10px;
+        margin-bottom: -10px;
+    }
+
+    .letter {
+        padding: 30px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="subtitle">A LITTLE GIFT FOR SOMEONE SPECIAL</div>
+
+    <h1>For My Baby Boo 🌻</h1>
+
+    <p class="description">
+        A little sunshine to make your day brighter.
+    </p>
+
+    <div class="bouquet">
+        <div class="flower">🌻</div>
+        <div class="flower">🌻</div>
+        <div class="flower">🌻</div>
+        <div class="flower">🌻</div>
+        <div class="flower">🌻</div>
+        <div class="wrap">💐</div>
+    </div>
+
+    <p class="instruction">
+        I have a little message for you, my love. 💌
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-label">OPEN ME ♡</div>
+    </div>
+
+    <div class="footer">
+        Made with all my love, just for you. 💛
+    </div>
+
+</div>
+
+<!-- INTERACTIVE LETTER -->
+
+<div class="overlay" id="overlay">
+    <div class="letter">
+
+        <h2>Good Morning, Baby Boo! ☀️</h2>
+
+        <p>
+            Good morning, my baby Boo! 🌻
+            <br><br>
+
+            I hope you did sleep well.
+            I wish that you have a nice day today,
+            my love. I hope your day is filled with
+            happiness, laughter, and beautiful moments.
+            <br><br>
+
+            Don't forget to eat your meals, drink
+            water, and take care of yourself, okay?
+            Always remember that I'm wishing you
+            nothing but the best.
+            <br><br>
+
+            I wish I could give you these sunflowers
+            in person, but for now, let this little
+            bouquet remind you how special you are
+            to me.
+            <br><br>
+
+            Have a wonderful day, my baby.
+            I love you so much! 💗
+        </p>
+
+        <p class="signature">
+            With all my love,<br>
+            Your favorite person ♡
+        </p>
+
+        <button class="close-btn" onclick="closeLetter()">
+            Close Letter 💌
+        </button>
+
+    </div>
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("overlay")
+        .classList.add("show");
+
+    document.getElementById("envelope")
+        .classList.add("open");
+}
+
+function closeLetter() {
+    document.getElementById("overlay")
+        .classList.remove("show");
+
+    document.getElementById("envelope")
+        .classList.remove("open");
+}
+
+document.getElementById("overlay")
+.addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeLetter();
+    }
+});
+
+// Floating flowers and hearts
+const decorations = ["🌼", "💛", "✨", "🌻", "♡"];
+
+function createPetal() {
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+    petal.innerHTML = decorations[
+        Math.floor(Math.random() * decorations.length)
+    ];
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+    petal.style.fontSize =
+        (12 + Math.random() * 15) + "px";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 12000);
+}
+
+setInterval(createPetal, 700);
+</script>
+
+</body>
+</html>
